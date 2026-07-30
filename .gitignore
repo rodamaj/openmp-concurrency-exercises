@@ -1,0 +1,32 @@
+# Build products
+/build/
+/cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+Makefile
+cmake_install.cmake
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+
+# Exercise output
+resultados.txt
+salida.txt
+arch[0-9]*.txt
+
+# Visual Studio and editor metadata
+.vs/
+*.suo
+*.user
+*.VC.db
+*.ipch
+.idea/
+.vscode/
+
+# Operating systems
+.DS_Store
