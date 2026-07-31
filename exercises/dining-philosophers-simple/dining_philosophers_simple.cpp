@@ -1,4 +1,3 @@
-#include "pch.h"
 #include <omp.h>
 #include <vector>
 #include <fstream>
@@ -26,10 +25,10 @@ int main()
 	// para imprimir los resultados
 	fstream resultados("resultados.txt", ios::out);
 
-	int cfth = 0; // cantidad de filósofos, tenedores o hilos
+	int cfth = 0; // cantidad de filï¿½sofos, tenedores o hilos
 	int ci = 0; // cantidad de iteraciones
 	int cex = 0; // cantidad de experimentos
-	int ca_fh = 0; // cantidad acumulada de filósofos hambrientos hasta t en un experimento
+	int ca_fh = 0; // cantidad acumulada de filï¿½sofos hambrientos hasta t en un experimento
 	int c_deadlocks = 0; // cantidad de deadlocks hasta t en un experimento
 	bool deadlock = false;
 
@@ -125,22 +124,22 @@ void cambiarEstado(vector< Estado >& estados, vector <bool>& esMarcado, vector< 
 	int cfth = estados.size();
 	bool tieneUno = false;
 	if (estados[id] == hambriento) {
-		if (tenedores[id] == -1 && (esMarcado[id] == true && tieneUno == false)) { // tenedor izquierdo está desocupado y el izquierdo es el marcado
+		if (tenedores[id] == -1 && (esMarcado[id] == true && tieneUno == false)) { // tenedor izquierdo estï¿½ desocupado y el izquierdo es el marcado
 			tenedores[(id + 1) % cfth] = id; // agarra el tenedor izquierdo marcado y lo pone en la mano derecha
 			esMarcado[id] = false;
 			esMarcado[(id + 1) % cfth] = true;
 			tieneUno = true;
 		}
-		if (tenedores[(id + 1) % cfth] == -1 && (esMarcado[(id + 1) % cfth] == true && tieneUno == false)) { // tenedor derecho está desocupado y el izquierdo es el marcado
+		if (tenedores[(id + 1) % cfth] == -1 && (esMarcado[(id + 1) % cfth] == true && tieneUno == false)) { // tenedor derecho estï¿½ desocupado y el izquierdo es el marcado
 			tenedores[id] = id; // agarra el tenedor derecho marcado y lo pone en la mano izquierda
 			esMarcado[(id + 1) % cfth] = false;
 			esMarcado[id] = true;
 			tieneUno = true;
 		}
-		if (tenedores[id] == -1) { // tenedor izquierdo está desocupado
+		if (tenedores[id] == -1) { // tenedor izquierdo estï¿½ desocupado
 			tenedores[id] = id; // agarra el tenedor izquierdo
 		}
-		if (tenedores[(id + 1) % cfth] == -1) { // tenedor derecho está desocupado
+		if (tenedores[(id + 1) % cfth] == -1) { // tenedor derecho estï¿½ desocupado
 			tenedores[(id + 1) % cfth] = id; // agarra el tenedor derecho
 		}
 		if ((tenedores[id] == id) && (tenedores[(id + 1) % cfth] == id)) {

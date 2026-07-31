@@ -5,7 +5,8 @@
 #include <omp.h>
 #include <vector>
 #include <algorithm>
-#include <windows.h>
+#include <chrono>
+#include <cstdlib>
 
 using namespace std;
 
@@ -22,9 +23,9 @@ int main()
 	cout << "Digite la cantidad de hilos: ";
 	cin >> hilos;
 
-	LARGE_INTEGER cicles;
-	QueryPerformanceCounter(&cicles); // Generador de aleatorios con milisegundos
-	srand(cicles.QuadPart);
+	unsigned semilla = static_cast<unsigned>(
+		chrono::high_resolution_clock::now().time_since_epoch().count());
+	srand(semilla); // Generador de aleatorios con el reloj de C++ estándar
 
 	int tamano = cant / hilos;
 	double inicio = omp_get_wtime();
@@ -33,8 +34,9 @@ int main()
 	{
 		for (int i = 0; i < tamano; i++)
 		{
-			QueryPerformanceCounter(&cicles); // Generador de aleatorios con milisegundos
-			srand(cicles.QuadPart);
+			unsigned semillaHilo = static_cast<unsigned>(
+				chrono::high_resolution_clock::now().time_since_epoch().count());
+			srand(semillaHilo); // Generador de aleatorios con el reloj de C++ estándar
 			aleatorios.push_back(rand() % 100);
 		}
 		sort(aleatorios.begin(), aleatorios.end());

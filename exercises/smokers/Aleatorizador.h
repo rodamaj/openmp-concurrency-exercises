@@ -9,6 +9,8 @@
 #ifndef Aleatorizador_h
 #define Aleatorizador_h
 
+#include <cassert>
+#include <cmath>
 #include <random>
 #include <chrono>
 using namespace std;

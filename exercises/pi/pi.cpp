@@ -3,7 +3,8 @@
 
 #include <iostream>
 #include <omp.h>
-#include <windows.h>
+#include <chrono>
+#include <cstdlib>
 #include <algorithm>
 
 using namespace std;
@@ -13,9 +14,9 @@ double calcularPi(unsigned long long totalDeSaltos, int hilos) {
 	int saltosEnCirculo = 0;
 	double x, y;
 
-	LARGE_INTEGER cicles;
-	QueryPerformanceCounter(&cicles); // Generador de aleatorios con milisegundos
-	srand(cicles.QuadPart);
+	unsigned semilla = static_cast<unsigned>(
+		chrono::high_resolution_clock::now().time_since_epoch().count());
+	srand(semilla); // Generador de aleatorios con el reloj de C++ estándar
 
 	double inicio = omp_get_wtime();
 #pragma omp parallel for num_threads(hilos)

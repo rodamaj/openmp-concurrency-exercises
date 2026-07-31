@@ -2,7 +2,9 @@
 #include <vector>
 #include <iterator>
 #include <iostream>
-#include <windows.h>
+#include <chrono>
+#include <cstdlib>
+#include <memory>
 
 using namespace std;
 
@@ -38,9 +40,9 @@ void get_args(char* argv[], int& hilos, double& probRenos, double& probDuendes, 
 
 int main(int argc, char* argv[])
 {
-	LARGE_INTEGER cicles;				//
-	QueryPerformanceCounter(&cicles);	// Generar de numeros aleatorios usando milisegundos
-	srand(cicles.QuadPart);				// 
+	unsigned semilla = static_cast<unsigned>(
+		chrono::high_resolution_clock::now().time_since_epoch().count());
+	srand(semilla); // Generador de aleatorios con el reloj de C++ estándar
 
 	get_args(argv, hilos, probRenos, probDuendes, probSantaDescansar, probSantaPartir);	// Se pasa por consola los argumentos ya especificados
 	santa = DESCANSANDO;

@@ -1,23 +1,23 @@
 /* 
 * 
-* Propósito:  Resolver el ejercicio corto #4 para OpenMP.
+* PropÃ³sito:  Resolver el ejercicio corto #4 para OpenMP.
 *
-* Compilación:  g++ -g -Wall -fopenmp -o omp_msglk omp_adm_msj.cpp queue_lk.h
+* CompilaciÃ³n:  g++ -g -Wall -fopenmp -o omp_msglk omp_adm_msj.cpp queue_lk.h
 *
 * Entradas:    
 *			cantidad de hilos productores y consumidores
-*			archivos que leerán los productores, deben tener el nombre con forma "arch*.txt", por ejemplo: "arch0.txt" o "arch1.txt
-* "Salida:   Por consola, los hilos consumidores desplegarán las líneas "tokenizadas" de los archivos.
+*			archivos que leerï¿½n los productores, deben tener el nombre con forma "arch*.txt", por ejemplo: "arch0.txt" o "arch1.txt
+* "Salida:   Por consola, los hilos consumidores desplegarï¿½n las lï¿½neas "tokenizadas" de los archivos.
 *
 *
 * Notes:
-* 1.  DEBUG == 1 genera salida más detallada para depuración
-* 2.  Esta es la versión básica que usa una cola.
+* 1.  DEBUG == 1 genera salida mï¿½s detallada para depuraciï¿½n
+* 2.  Esta es la versiï¿½n bï¿½sica que usa una cola.
 *
 */
 
 #define _CRT_SECURE_NO_WARNINGS 1
-//#define DEBUG 1 // activa código de depuración
+//#define DEBUG 1 // activa cï¿½digo de depuraciï¿½n
 
 #include <string>
 #include <omp.h>
@@ -53,9 +53,9 @@ int main(int argc, char* argv[]) {
 	int pthread_count = 0;
 	int thread_count = 0;
 	int done_sending = 0;
-	queue< msg_t< std::string > > msg_queue; // cola de mensajes de línea
+	queue< msg_t< std::string > > msg_queue; // cola de mensajes de lï¿½nea
 	
-	// declaración del tipo de roles y vector
+	// declaraciï¿½n del tipo de roles y vector
 	enum Rol { consumidor, productor };
 	vector< Rol > roles;
 
@@ -79,7 +79,7 @@ int main(int argc, char* argv[]) {
 	{
 		int ThreadId = omp_get_thread_num();
 
-		if (roles[ThreadId] == productor) { // como productor le toca leer su archivo por líneas y poner los mensajes en la cola
+		if (roles[ThreadId] == productor) { // como productor le toca leer su archivo por lï¿½neas y poner los mensajes en la cola
 			std::string linea;
 			stringstream nombreArchStream;
 			nombreArchStream << "arch" << ThreadId << ".txt";
@@ -94,7 +94,7 @@ int main(int argc, char* argv[]) {
 					send_msg(msg_queue, ThreadId, linea);
 					getline(archivo, linea);
 				}
-#pragma omp atomic // más eficiente que critical
+#pragma omp atomic // mï¿½s eficiente que critical
 				done_sending++;
 			}
 		}
@@ -103,7 +103,7 @@ int main(int argc, char* argv[]) {
 			bool sigue = try_receive(msg_queue, msg);
 
 			while (sigue || !done(msg_queue, done_sending, pthread_count)) {
-				// tokeniza la línea leída, si logró leer un mensaje, de lo contrario sigue intentándolo
+				// tokeniza la lï¿½nea leï¿½da, si logrï¿½ leer un mensaje, de lo contrario sigue intentï¿½ndolo
 				if (msg.msg != "") {
 					std::istringstream iss(msg.msg);
 					int enviador = msg.src_rank;
@@ -132,7 +132,7 @@ bool validaCntHilos(int ch) {
 	return ch >= 1;
 }
 
-// ct es la cantidad de términos de la serie
+// ct es la cantidad de tï¿½rminos de la serie
 bool validaCntMensajes(int cm) {
 	return cm >= 1;
 }
